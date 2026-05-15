@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uzair | Educator & Legal Professional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Crimson+Pro:ital,wght@0,200;0,400;1,200&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0d0d0d;
+      --ink-soft: #1a1a1a;
+      --cream: #f5f0e8;
+      --ivory: #ede8dc;
+      --gold: #c9a84c;
+      --gold-dim: #9a7c35;
+      --muted: #6b6558;
+      --rule: rgba(201,168,76,0.25);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --mono: 'DM Mono', monospace;
+      --body: 'Crimson Pro', Georgia, serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--ink);
+      color: var(--cream);
+      font-family: var(--body);
+      font-size: 18px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Grain overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.4;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(13,13,13,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      text-decoration: none;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0; right: 0;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 4rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative background lines */
+    #hero::before {
+      content: '';
+      position: absolute;
+      right: -5%;
+      top: 10%;
+      width: 55%;
+      height: 80%;
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      transform: rotate(3deg);
+      pointer-events: none;
+    }
+
+    #hero::after {
+      content: '';
+      position: absolute;
+      right: 0%;
+      top: 15%;
+      width: 50%;
+      height: 70%;
+      border: 1px solid rgba(201,168,76,0.1);
+      border-radius: 2px;
+      transform: rotate(1deg);
+      pointer-events: none;
+    }
+
+    .hero-left {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 1s ease 0.2s forwards;
+    }
+
+    .hero-tag {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-tag::before {
+      content: '';
+      display: block;
+      width: 2.5rem;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--cream);
+      margin-bottom: 0.2rem;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-title-sub {
+      font-family: var(--serif);
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 2.2rem;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--ivory);
+      max-width: 45ch;
+      line-height: 1.8;
+      margin-bottom: 3rem;
+      opacity: 0.85;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.9rem 2rem;
+      background: var(--gold);
+      color: var(--ink);
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #dbb85a;
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.9rem 2rem;
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid var(--rule);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .hero-right {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      opacity: 0;
+      animation: fadeIn 1.2s ease 0.6s forwards;
+    }
+
+    /* Abstract portrait frame */
+    .portrait-frame {
+      width: 340px;
+      height: 420px;
+      position: relative;
+    }
+
+    .portrait-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #1a1710 0%, #0f0e0a 100%);
+      border: 1px solid var(--rule);
+    }
+
+    .portrait-accent {
+      position: absolute;
+      bottom: -12px;
+      right: -12px;
+      width: 100%;
+      height: 100%;
+      border: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .portrait-inner {
+      position: absolute;
+      inset: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 0.8rem;
+    }
+
+    .portrait-initial {
+      position: absolute;
+      top: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--serif);
+      font-size: 7rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--gold);
+      opacity: 0.15;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .portrait-detail {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-transform: uppercase;
+      border-top: 1px solid var(--rule);
+      padding-top: 0.8rem;
+    }
+
+    .portrait-qual {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .qual-tag {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      border: 1px solid var(--rule);
+      padding: 0.3rem 0.6rem;
+    }
+
+    /* ── SECTION BASE ── */
+    section {
+      padding: 6rem 4rem;
+      position: relative;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .section-num {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+      max-width: 3rem;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      letter-spacing: -0.01em;
+      color: var(--cream);
+    }
+
+    h2 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--ink-soft);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--ivory);
+      margin-bottom: 1.4rem;
+      font-size: 1.05rem;
+      opacity: 0.9;
+    }
+
+    .about-text p:last-child { margin-bottom: 0; }
+
+    .about-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .meta-item {
+      border-left: 2px solid var(--gold);
+      padding-left: 1.2rem;
+    }
+
+    .meta-label {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      margin-bottom: 0.3rem;
+    }
+
+    .meta-value {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      color: var(--cream);
+      font-weight: 300;
+    }
+
+    /* ── EXPERTISE ── */
+    #expertise { background: var(--ink); }
+
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+    }
+
+    .expertise-card {
+      background: var(--ink);
+      padding: 2.5rem 2rem;
+      transition: background 0.3s;
+      cursor: default;
+    }
+
+    .expertise-card:hover { background: #121210; }
+
+    .card-icon {
+      font-size: 1.5rem;
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+
+    .card-title {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 0.8rem;
+    }
+
+    .card-body {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── QUALIFICATIONS ── */
+    #qualifications {
+      background: var(--ink-soft);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .qual-timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .qual-timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.5rem;
+      bottom: 0.5rem;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+
+    .qual-item {
+      position: relative;
+      margin-bottom: 3rem;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .qual-item.visible { opacity: 1; transform: translateX(0); }
+    .qual-item:last-child { margin-bottom: 0; }
+
+    .qual-item::before {
+      content: '';
+      position: absolute;
+      left: -2rem;
+      top: 0.55rem;
+      width: 7px;
+      height: 7px;
+      background: var(--gold);
+      border-radius: 50%;
+      transform: translateX(-3px);
+    }
+
+    .qual-degree {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 0.2rem;
+    }
+
+    .qual-inst {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      margin-bottom: 0.5rem;
+    }
+
+    .qual-note {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* ── WORK ── */
+    #work { background: var(--ink); }
+
+    .work-items {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .work-item {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 2rem;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--rule);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .work-item:first-child { border-top: 1px solid var(--rule); }
+    .work-item.visible { opacity: 1; transform: translateY(0); }
+
+    .work-period {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      padding-top: 0.3rem;
+    }
+
+    .work-role {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 0.3rem;
+    }
+
+    .work-org {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+
+    .work-desc {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 60ch;
+    }
+
+    /* ── DIGITAL SKILLS ── */
+    #digital { background: var(--ink-soft); border-top: 1px solid var(--rule); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 0.8rem;
+    }
+
+    .skill-chip {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--rule);
+      color: var(--muted);
+      text-align: center;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+      cursor: default;
+    }
+
+    .skill-chip:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(201,168,76,0.04);
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--ink);
+      border-top: 1px solid var(--rule);
+      text-align: center;
+    }
+
+    .contact-inner {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .contact-tagline {
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--ivory);
+      margin-bottom: 1rem;
+      opacity: 0.7;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin: 3rem 0;
+    }
+
+    .contact-list li {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .contact-list .c-label {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      width: 80px;
+      text-align: right;
+    }
+
+    .contact-list .c-value {
+      font-family: var(--body);
+      font-size: 1rem;
+      color: var(--ivory);
+    }
+
+    .contact-list a {
+      color: var(--ivory);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .contact-list a:hover { color: var(--gold); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2rem 4rem;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-left {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .footer-right {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    /* ── MOBILE HAMBURGER ── */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 1px;
+      background: var(--cream);
+      transition: all 0.3s;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+
+      .nav-toggle { display: flex; }
+
+      .nav-links {
+        display: none;
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: var(--ink);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2.5rem;
+        z-index: 99;
+      }
+
+      .nav-links.open { display: flex; }
+
+      .nav-links a {
+        font-size: 0.85rem;
+        letter-spacing: 0.2em;
+      }
+
+      #hero {
+        grid-template-columns: 1fr;
+        padding: 7rem 1.5rem 3rem;
+        text-align: center;
+        gap: 3rem;
+      }
+
+      #hero::before, #hero::after { display: none; }
+
+      .hero-left { text-align: center; }
+      .hero-tag { justify-content: center; }
+      .hero-desc { margin-left: auto; margin-right: auto; }
+      .hero-ctas { justify-content: center; }
+
+      .portrait-frame { width: 260px; height: 320px; }
+      .portrait-initial { font-size: 5rem; }
+
+      section { padding: 4rem 1.5rem; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+
+      .expertise-grid { grid-template-columns: 1fr; }
+
+      .work-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      .work-period { padding-top: 0; }
+
+      footer { flex-direction: column; gap: 0.8rem; text-align: center; }
+    }
+
+    @media (max-width: 600px) {
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Uzair · Portfolio</div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about" onclick="closeNav()">About</a></li>
+      <li><a href="#expertise" onclick="closeNav()">Expertise</a></li>
+      <li><a href="#qualifications" onclick="closeNav()">Education</a></li>
+      <li><a href="#work" onclick="closeNav()">Experience</a></li>
+      <li><a href="#digital" onclick="closeNav()">Digital</a></li>
+      <li><a href="#contact" onclick="closeNav()">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-left">
+      <div class="hero-tag">Educator · Legal Professional · Developer</div>
+      <h1>Uzair<br><em>Multidisciplinary</em><br>Professional</h1>
+      <p class="hero-title-sub">Chandur Railway, Amravati, Maharashtra</p>
+      <p class="hero-desc">
+        Government school teacher, former advocate, and digital builder — combining legal precision,
+        pedagogical commitment, and technical fluency to serve education and community.
+      </p>
+      <div class="hero-ctas">
+        <a href="#work" class="btn-primary">View Experience</a>
+        <a href="#contact" class="btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="portrait-frame">
+        <div class="portrait-bg"></div>
+        <div class="portrait-accent"></div>
+        <div class="portrait-inner">
+          <div class="portrait-initial">U</div>
+          <div class="portrait-detail">Profile · Est. 2024</div>
+          <div class="portrait-qual">
+            <span class="qual-tag">D.Ed</span>
+            <span class="qual-tag">B.A.</span>
+            <span class="qual-tag">LL.B.</span>
+            <span class="qual-tag">LL.M.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <span class="section-line"></span>
+      <h2>About <em>Me</em></h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I am an Assistant Teacher (Subject Teacher) at Nagar Parishad Maulana Abul Kalam Azad
+          Urdu Middle School, Chandur Railway, under the Municipal Council, Amravati District,
+          Maharashtra — having joined government service on 4 September 2024.
+        </p>
+        <p>
+          Prior to entering education, I practiced as an advocate for approximately three years,
+          building a foundation in legal drafting, constitutional matters, and quasi-judicial
+          proceedings. This dual professional background uniquely positions me at the intersection
+          of law, education, and administration.
+        </p>
+        <p>
+          Beyond the classroom and the courtroom, I am a self-driven developer building practical
+          digital tools — from school administration applications to offline educational platforms —
+          focused on real-world impact in under-resourced public school settings.
+        </p>
+        <p>
+          I am also actively serving as a Government Enumerator for the Census of India 2027
+          Houselisting and Housing Census (Block 21, Chandur Railway).
+        </p>
+      </div>
+      <div class="about-meta">
+        <div class="meta-item">
+          <div class="meta-label">Current Role</div>
+          <div class="meta-value">Assistant Teacher (Subject Teacher)</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">School</div>
+          <div class="meta-value">N.P. Maulana Abul Kalam Azad Urdu Middle School</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Location</div>
+          <div class="meta-value">Chandur Railway, Amravati, Maharashtra</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Service Start</div>
+          <div class="meta-value">4 September 2024</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Languages</div>
+          <div class="meta-value">Urdu · Hindi · Marathi · English</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERTISE -->
+  <section id="expertise">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <span class="section-line"></span>
+      <h2>Areas of <em>Expertise</em></h2>
+    </div>
+    <div class="expertise-grid">
+      <div class="expertise-card">
+        <span class="card-icon">📚</span>
+        <div class="card-title">Education Administration</div>
+        <div class="card-body">
+          Exam timetabling, student data management, SARAL/SDMS/UDISE portals,
+          bonafide certificates, annual academic planning, and government circular
+          interpretation for Urdu-medium schools.
+        </div>
+      </div>
+      <div class="expertise-card">
+        <span class="card-icon">⚖️</span>
+        <div class="card-title">Legal Drafting</div>
+        <div class="card-body">
+          Formal complaints, RTI applications, legal notices, departmental
+          representations, quasi-legal drafting, consumer grievance correspondence,
+          and official document analysis.
+        </div>
+      </div>
+      <div class="expertise-card">
+        <span class="card-icon">🖥️</span>
+        <div class="card-title">Digital Development</div>
+        <div class="card-body">
+          Web-based school tools, certificate generators, offline exam systems,
+          PWA applications, data analysis pipelines, and AI-powered educational
+          applications — deployed on Netlify, Vercel, and GitHub Pages.
+        </div>
+      </div>
+      <div class="expertise-card">
+        <span class="card-icon">🗂️</span>
+        <div class="card-title">Government Portals</div>
+        <div class="card-body">
+          Proficient in SARAL, SDMS, UDISE+, Pavitra, and Maharashtra education
+          department digital infrastructure for school data submission and compliance.
+        </div>
+      </div>
+      <div class="expertise-card">
+        <span class="card-icon">🌐</span>
+        <div class="card-title">Multilingual Communication</div>
+        <div class="card-body">
+          Drafting and communication across Urdu, Hindi, Marathi, and English —
+          including formal Devanagari administrative letters, Urdu-script notices,
+          and bilingual educational material.
+        </div>
+      </div>
+      <div class="expertise-card">
+        <span class="card-icon">📊</span>
+        <div class="card-title">Census & Survey Work</div>
+        <div class="card-body">
+          Government enumerator for Census of India 2027 Houselisting and Housing
+          Census (Block 21, Chandur Railway), with GIS-based block mapping tools
+          built for field operations.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUALIFICATIONS -->
+  <section id="qualifications">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <span class="section-line"></span>
+      <h2>Education &amp; <em>Qualifications</em></h2>
+    </div>
+    <div class="qual-timeline">
+      <div class="qual-item">
+        <div class="qual-degree">LL.M. — Master of Laws</div>
+        <div class="qual-inst">Post-Graduate Legal Studies</div>
+        <div class="qual-note">Advanced legal research, constitutional law, and jurisprudence. Strategic advantage for MPSC Rajyaseva Law &amp; Polity papers.</div>
+      </div>
+      <div class="qual-item">
+        <div class="qual-degree">LL.B. — Bachelor of Laws</div>
+        <div class="qual-inst">Three-Year Legal Degree</div>
+        <div class="qual-note">Foundation in civil, criminal, and constitutional law; enabled ~3 years of legal practice as a licensed advocate.</div>
+      </div>
+      <div class="qual-item">
+        <div class="qual-degree">B.A. — Bachelor of Arts</div>
+        <div class="qual-inst">Undergraduate Studies</div>
+        <div class="qual-note">Undergraduate foundation in humanities and social sciences.</div>
+      </div>
+      <div class="qual-item">
+        <div class="qual-degree">D.Ed. — Diploma in Education</div>
+        <div class="qual-inst">Teacher Education (Maharashtra)</div>
+        <div class="qual-note">Professional teaching qualification; prerequisite for Maharashtra government primary school appointment under the Municipal Council.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK EXPERIENCE -->
+  <section id="work">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <span class="section-line"></span>
+      <h2>Professional <em>Experience</em></h2>
+    </div>
+    <div class="work-items">
+      <div class="work-item">
+        <div class="work-period">Sep 2024 — Present</div>
+        <div>
+          <div class="work-role">Assistant Teacher (Subject Teacher)</div>
+          <div class="work-org">N.P. Maulana Abul Kalam Azad Urdu Middle School · Chandur Railway</div>
+          <div class="work-desc">
+            Government Urdu-medium primary school under the Municipal Council, Amravati District.
+            Responsibilities include subject teaching, school administration, government portal
+            compliance (SARAL, UDISE+, Pavitra), exam coordination, and classroom modernization
+            through digital tools and interactive educational content.
+          </div>
+        </div>
+      </div>
+      <div class="work-item">
+        <div class="work-period">2025 — Present</div>
+        <div>
+          <div class="work-role">Government Enumerator</div>
+          <div class="work-org">Census of India 2027 · Block 21, Chandur Railway</div>
+          <div class="work-desc">
+            Designated as government enumerator for the Houselisting and Housing Census operations
+            in Block 21. Developed a custom Leaflet.js-based interactive GIS map tool for field
+            work, integrating satellite imagery, OSM Overpass API, and official Census HLB format.
+          </div>
+        </div>
+      </div>
+      <div class="work-item">
+        <div class="work-period">~3 Years Prior</div>
+        <div>
+          <div class="work-role">Advocate (Non-Practicing)</div>
+          <div class="work-org">Legal Practice · Maharashtra Bar</div>
+          <div class="work-desc">
+            Licensed legal practitioner for approximately three years, handling civil, consumer,
+            and constitutional matters. Legal license subsequently surrendered upon entry into
+            government teaching service. Current status: non-practicing advocate.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIGITAL SKILLS -->
+  <section id="digital">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <span class="section-line"></span>
+      <h2>Digital <em>Skills</em></h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-chip">HTML5</div>
+      <div class="skill-chip">CSS3</div>
+      <div class="skill-chip">JavaScript</div>
+      <div class="skill-chip">React</div>
+      <div class="skill-chip">Python</div>
+      <div class="skill-chip">C (Learning)</div>
+      <div class="skill-chip">Leaflet.js</div>
+      <div class="skill-chip">PWA</div>
+      <div class="skill-chip">GitHub Pages</div>
+      <div class="skill-chip">Netlify</div>
+      <div class="skill-chip">Vercel</div>
+      <div class="skill-chip">WordPress</div>
+      <div class="skill-chip">Blogger</div>
+      <div class="skill-chip">Excel / CSV</div>
+      <div class="skill-chip">Data Analysis</div>
+      <div class="skill-chip">PDF Tools</div>
+      <div class="skill-chip">GIS / Maps</div>
+      <div class="skill-chip">AI APIs</div>
+      <div class="skill-chip">SARAL</div>
+      <div class="skill-chip">UDISE+</div>
+      <div class="skill-chip">Pavitra</div>
+      <div class="skill-chip">SDMS</div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="section-header" style="justify-content:center;">
+        <span class="section-num">06</span>
+        <span class="section-line"></span>
+        <h2>Get in <em>Touch</em></h2>
+      </div>
+      <p class="contact-tagline">"Education is not the filling of a pail, but the lighting of a fire."</p>
+      <ul class="contact-list">
+        <li>
+          <span class="c-label">Location</span>
+          <span class="c-value">Chandur Railway, Amravati, Maharashtra</span>
+        </li>
+        <li>
+          <span class="c-label">School</span>
+          <span class="c-value">N.P. Maulana Abul Kalam Azad Urdu Middle School</span>
+        </li>
+        <li>
+          <span class="c-label">GitHub</span>
+          <span class="c-value"><a href="https://github.com" target="_blank" rel="noopener">github.com/your-username</a></span>
+        </li>
+      </ul>
+      <a href="mailto:your@email.com" class="btn-primary">Send a Message</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-left">© 2025 · Uzair · Chandur Railway, Maharashtra</div>
+    <div class="footer-right">Educator · Legal Professional · Developer</div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const toggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    function closeNav() { navLinks.classList.remove('open'); }
+
+    // Intersection Observer for scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.qual-item, .work-item').forEach(el => observer.observe(el));
+
+    // Stagger qual items
+    document.querySelectorAll('.qual-item').forEach((el, i) => {
+      el.style.transitionDelay = `${i * 0.12}s`;
+    });
+
+    // Stagger work items
+    document.querySelectorAll('.work-item').forEach((el, i) => {
+      el.style.transitionDelay = `${i * 0.1}s`;
+    });
+
+    // Active nav highlight on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navAs = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 120) current = s.id;
+      });
+      navAs.forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + current ? 'var(--gold)' : '';
+      });
+    }, { passive: true });
+  </script>
+</body>
+</html>
